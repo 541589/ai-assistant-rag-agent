@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+assistant.db
+chroma_db/
+# Python 虚拟环境
+.venv/
+venv/
+
+# SQLite 数据库及附属文件
+*.db
+*.db-wal
+*.db-shm
+
+# 日志文件
+*.log
