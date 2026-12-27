@@ -59,31 +59,37 @@ def _get_scope(ws: WebSocket) -> tuple[str, str]:
     return user_id, conversation_id
 
 
+
 async def _process_message(
     message: str,
     memory: dict,
     history: list[dict[str, str]],
     user_id: str,
     conversation_id: str,
-) -> str:
-    reply,memory_updated = await asyncio.to_thread(
+) -> tuple[str, bool]:
+
+    reply, memory_updated = await asyncio.to_thread(
         generate_reply,
         message,
         memory,
         history,
         user_id,
     )
+
     new_history = history + [
         {"role": "user", "content": message},
         {"role": "assistant", "content": reply},
     ]
+
     await asyncio.to_thread(
         save_history,
         new_history,
         user_id,
         conversation_id,
     )
+
     history[:] = new_history
+
     return reply, memory_updated
 
 
@@ -159,7 +165,7 @@ async def websocket_endpoint(ws: WebSocket) -> None:
 
             request_id = uuid4().hex[:12]
             try:
-                reply = await _process_message(
+                reply, memory_updated = await _process_message(
                     user_input,
                     memory,
                     history,

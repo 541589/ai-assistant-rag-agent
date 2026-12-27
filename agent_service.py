@@ -70,7 +70,7 @@ def generate_reply(
     memory: dict[str, Any],
     history: list[dict[str, str]],
     user_id: str = "default",
-) -> str:
+) -> tuple[str, bool]:
     
     rag = retrieve_with_details(user_input)
     system = build_system_prompt(memory, rag)

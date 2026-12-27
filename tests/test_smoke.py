@@ -105,7 +105,7 @@ class SmokeTests(unittest.TestCase):
         with (
             patch.object(main, "load_memory", return_value={}),
             patch.object(main, "load_history", return_value=history),
-            patch.object(main, "generate_reply", return_value="模拟回答"),
+            patch.object(main, "generate_reply", return_value=("模拟回答", False)),
             patch.object(main, "save_history") as save_history,
         ):
             asyncio.run(main.websocket_endpoint(ws))
@@ -173,7 +173,7 @@ class SmokeTests(unittest.TestCase):
         with (
             patch.object(main, "load_memory", return_value={}),
             patch.object(main, "load_history", return_value=[]),
-            patch.object(main, "generate_reply", return_value="模拟回答"),
+            patch.object(main, "generate_reply", return_value=("模拟回答", False)),
             patch.object(main, "save_history") as save_history,
         ):
             response = asyncio.run(main.chat(request))
@@ -235,8 +235,7 @@ class SmokeTests(unittest.TestCase):
             return {"owner": user_id}
 
         def reply_for(_message, memory, _history, user_id):
-            return f"{user_id}:{memory['owner']}"
-
+            return f"{user_id}:{memory['owner']}", False
         with (
             patch.object(main, "load_memory", side_effect=memory_for),
             patch.object(main, "load_history", return_value=[]),
