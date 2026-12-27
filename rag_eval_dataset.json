@@ -1,0 +1,491 @@
+{
+  "description": "原20题保留，新增30题依据 docs(6).txt 实际17块内容由AI标注，待人工复核。",
+  "version": 2,
+  "source_document": "docs(6).txt",
+  "chunk_size": 500,
+  "chunk_overlap": 80,
+  "chunk_count": 17,
+  "label_field": "chunk_index",
+  "cases": [
+    {
+      "id": "case_001",
+      "question": "聊天接口为什么通常选择 POST 而不是 GET？",
+      "expected_chunk_indices": [
+        0
+      ],
+      "category": "FastAPI",
+      "notes": "请求体提交用户输入、用户 ID、会话 ID。"
+    },
+    {
+      "id": "case_002",
+      "question": "普通 HTTP 请求和 WebSocket 通信有什么区别？",
+      "expected_chunk_indices": [
+        1
+      ],
+      "category": "FastAPI",
+      "notes": "HTTP 一问一答；WebSocket 长连接、双向通信。"
+    },
+    {
+      "id": "case_003",
+      "question": "怎样在不重新训练大模型的情况下让它利用外部知识回答问题？",
+      "expected_chunk_indices": [
+        2,
+        4
+      ],
+      "category": "RAG",
+      "notes": "检索外部资料并作为上下文交给模型生成。"
+    },
+    {
+      "id": "case_004",
+      "question": "知识库构建时，原始文档如何变成可以检索的向量数据？",
+      "expected_chunk_indices": [
+        2,
+        11,
+        12
+      ],
+      "category": "RAG",
+      "notes": "读取、切块、向量化、保存；后两块包含相关数据流。"
+    },
+    {
+      "id": "case_005",
+      "question": "文本块切得太短或太长分别会有什么影响？",
+      "expected_chunk_indices": [
+        2,
+        3
+      ],
+      "category": "RAG",
+      "notes": "短块信息不完整，长块混入无关内容；3 含长块影响。"
+    },
+    {
+      "id": "case_006",
+      "question": "为什么相邻文本块需要保留一部分重复内容？",
+      "expected_chunk_indices": [
+        3
+      ],
+      "category": "RAG",
+      "notes": "重叠减少重要信息被切断。"
+    },
+    {
+      "id": "case_007",
+      "question": "TOP_K 设置得过大为什么可能影响回答质量？",
+      "expected_chunk_indices": [
+        3
+      ],
+      "category": "RAG",
+      "notes": "候选数量过多可能引入无关内容。"
+    },
+    {
+      "id": "case_008",
+      "question": "提高或降低相似度阈值分别会对检索结果产生什么影响？",
+      "expected_chunk_indices": [
+        3,
+        4
+      ],
+      "category": "RAG",
+      "notes": "阈值变化影响返回数量和噪声。"
+    },
+    {
+      "id": "case_009",
+      "question": "工具定义中的 name、description、parameters 分别有什么作用？",
+      "expected_chunk_indices": [
+        4,
+        5
+      ],
+      "category": "Tool Calling",
+      "notes": "4 完整说明，5 重叠部分包含 description 和 parameters。"
+    },
+    {
+      "id": "case_010",
+      "question": "模型返回工具调用之后，后端如何执行并让模型生成最终答案？",
+      "expected_chunk_indices": [
+        5,
+        6,
+        13
+      ],
+      "category": "Tool Calling",
+      "notes": "解析、注册表分发、执行、回传、再次调用；6 和 13 含流程相关信息。"
+    },
+    {
+      "id": "case_011",
+      "question": "为什么不能直接信任大模型生成的工具参数？后端需要检查哪些内容？",
+      "expected_chunk_indices": [
+        6
+      ],
+      "category": "Tool Calling",
+      "notes": "不存在的工具名、错误 JSON、字段和参数校验。"
+    },
+    {
+      "id": "case_012",
+      "question": "为什么 user_id 和权限信息应该由后端注入而不是让模型生成？",
+      "expected_chunk_indices": [
+        6
+      ],
+      "category": "Tool Calling",
+      "notes": "避免访问错误用户数据，提高安全性。"
+    },
+    {
+      "id": "case_013",
+      "question": "长期记忆和当前会话历史有什么区别？",
+      "expected_chunk_indices": [
+        7,
+        8
+      ],
+      "category": "Memory/History",
+      "notes": "历史保存对话，记忆保存稳定信息；8 总结二者作用。"
+    },
+    {
+      "id": "case_014",
+      "question": "histories 表和 memories 表分别使用什么字段区分记录？",
+      "expected_chunk_indices": [
+        9
+      ],
+      "category": "SQLite",
+      "notes": "历史用 user_id 和 conversation_id，记忆用 user_id。"
+    },
+    {
+      "id": "case_015",
+      "question": "如何实现数据库记录不存在就插入、存在就更新？",
+      "expected_chunk_indices": [
+        10
+      ],
+      "category": "SQLite",
+      "notes": "UPSERT 与 INSERT ... ON CONFLICT DO UPDATE。"
+    },
+    {
+      "id": "case_016",
+      "question": "数据库操作成功或发生异常时分别需要怎么处理事务？",
+      "expected_chunk_indices": [
+        10
+      ],
+      "category": "SQLite",
+      "notes": "commit、rollback、关闭连接。"
+    },
+    {
+      "id": "case_017",
+      "question": "为什么文字不完全相同的问题也可能检索到语义相近的资料？",
+      "expected_chunk_indices": [
+        11
+      ],
+      "category": "Embedding",
+      "notes": "语义向量相似；与关键词搜索对比。"
+    },
+    {
+      "id": "case_018",
+      "question": "能不能对所有向量数据库都使用 similarity = 1 - distance？为什么？",
+      "expected_chunk_indices": [
+        12
+      ],
+      "category": "Embedding",
+      "notes": "转换公式取决于底层距离度量。"
+    },
+    {
+      "id": "case_019",
+      "question": "RAG 日志正常但 LLM 请求失败，应该重点检查哪些配置？",
+      "expected_chunk_indices": [
+        15
+      ],
+      "category": "错误排查",
+      "notes": "API Key、URL、MODEL、请求格式、服务端返回。"
+    },
+    {
+      "id": "case_020",
+      "question": "模型已经返回 tool_calls，但后端出现 TypeError，应优先检查哪个模块？",
+      "expected_chunk_indices": [
+        15
+      ],
+      "category": "错误排查",
+      "notes": "工具执行层，而不是继续修改 LLM 配置。"
+    },
+    {
+      "id": "case_021",
+      "question": "接口收到缺少必填字段的请求时，会继续执行后端业务吗？",
+      "expected_chunk_indices": [
+        0,
+        1
+      ],
+      "category": "FastAPI",
+      "notes": "参数校验失败直接返回错误。"
+    },
+    {
+      "id": "case_022",
+      "question": "不安装 Postman，如何在浏览器里调试后端接口？",
+      "expected_chunk_indices": [
+        1
+      ],
+      "category": "FastAPI",
+      "notes": "访问 /docs 的 Swagger UI。"
+    },
+    {
+      "id": "case_023",
+      "question": "为什么要把 Web 接口和模型、检索、记忆逻辑拆成不同模块？",
+      "expected_chunk_indices": [
+        1,
+        2
+      ],
+      "category": "FastAPI",
+      "notes": "职责清晰，方便维护测试。"
+    },
+    {
+      "id": "case_024",
+      "question": "知识库离线准备和用户在线提问分别属于哪两个阶段？",
+      "expected_chunk_indices": [
+        2
+      ],
+      "category": "RAG",
+      "notes": "构建阶段与查询阶段。"
+    },
+    {
+      "id": "case_025",
+      "question": "文档中列举了哪些可以保存文本向量的数据库？",
+      "expected_chunk_indices": [
+        2
+      ],
+      "category": "RAG",
+      "notes": "ChromaDB、Milvus、FAISS、Qdrant。"
+    },
+    {
+      "id": "case_026",
+      "question": "用户输入一句话后，系统怎样找到语义上最接近的知识片段？",
+      "expected_chunk_indices": [
+        3,
+        11,
+        12
+      ],
+      "category": "RAG",
+      "notes": "问题向量化、比较距离、返回近邻。"
+    },
+    {
+      "id": "case_027",
+      "question": "除了模型本身，哪些因素会影响检索增强生成的最终质量？",
+      "expected_chunk_indices": [
+        4
+      ],
+      "category": "RAG",
+      "notes": "文档、切块、embedding、参数、prompt。"
+    },
+    {
+      "id": "case_028",
+      "question": "检索模块返回资料以后，资料怎样参与最终回答的生成？",
+      "expected_chunk_indices": [
+        4,
+        13
+      ],
+      "category": "RAG",
+      "notes": "资料加入 prompt，模型结合问题生成。"
+    },
+    {
+      "id": "case_029",
+      "question": "模型能够自己执行数据库查询和数学运算吗？外部操作由谁完成？",
+      "expected_chunk_indices": [
+        4,
+        5,
+        6
+      ],
+      "category": "Tool Calling",
+      "notes": "模型生成调用，后端验证执行。"
+    },
+    {
+      "id": "case_030",
+      "question": "计算 123 乘以 456 的示例中，工具名称和参数名称是什么？",
+      "expected_chunk_indices": [
+        5
+      ],
+      "category": "Tool Calling",
+      "notes": "calc 与 expression。"
+    },
+    {
+      "id": "case_031",
+      "question": "后端拿到 arguments 后，依靠什么机制找到实际执行的 Python 函数？",
+      "expected_chunk_indices": [
+        5
+      ],
+      "category": "Tool Calling",
+      "notes": "解析名称和参数，通过注册表找到函数。"
+    },
+    {
+      "id": "case_032",
+      "question": "工具执行完毕后，应该用什么消息角色将结果交回模型？",
+      "expected_chunk_indices": [
+        5
+      ],
+      "category": "Tool Calling",
+      "notes": "role=tool。"
+    },
+    {
+      "id": "case_033",
+      "question": "如何防止模型反复要求执行工具而一直无法结束？",
+      "expected_chunk_indices": [
+        13
+      ],
+      "category": "Agent",
+      "notes": "限制最大轮数与总调用次数。"
+    },
+    {
+      "id": "case_034",
+      "question": "模型没有提出工具调用而直接输出正常内容时，Agent 需要继续执行工具吗？",
+      "expected_chunk_indices": [
+        13
+      ],
+      "category": "Agent",
+      "notes": "可以结束当前流程。"
+    },
+    {
+      "id": "case_035",
+      "question": "聊天记录可以全部保存在数据库里，但为什么不应该全部发送给模型？",
+      "expected_chunk_indices": [
+        7
+      ],
+      "category": "Memory/History",
+      "notes": "限制最近若干轮，防止上下文无限增长。"
+    },
+    {
+      "id": "case_036",
+      "question": "用户说出自己的姓名和居住城市时，历史记录和长期记忆分别保存什么形式的信息？",
+      "expected_chunk_indices": [
+        7,
+        8
+      ],
+      "category": "Memory/History",
+      "notes": "完整原句与结构化姓名、城市。"
+    },
+    {
+      "id": "case_037",
+      "question": "程序关闭重启后，怎样让助手仍然能够读取用户的长期信息？",
+      "expected_chunk_indices": [
+        8
+      ],
+      "category": "Memory/History",
+      "notes": "持久化 SQLite，按 user_id 读取。"
+    },
+    {
+      "id": "case_038",
+      "question": "长期记忆是在模型回答前读取还是回答后更新？",
+      "expected_chunk_indices": [
+        8,
+        12,
+        13,
+        14
+      ],
+      "category": "Memory/History",
+      "notes": "回答前读取，回答后分析并更新。"
+    },
+    {
+      "id": "case_039",
+      "question": "为什么小型后端项目可以不额外部署数据库服务器？",
+      "expected_chunk_indices": [
+        8,
+        9,
+        10
+      ],
+      "category": "SQLite",
+      "notes": "SQLite 文件数据库，无需单独服务。"
+    },
+    {
+      "id": "case_040",
+      "question": "聊天消息列表在 histories 表中以什么形式保存？",
+      "expected_chunk_indices": [
+        9
+      ],
+      "category": "SQLite",
+      "notes": "messages_json 保存 JSON 字符串。"
+    },
+    {
+      "id": "case_041",
+      "question": "当个人项目扩展为高并发线上服务时，文档建议考虑哪些关系型数据库？",
+      "expected_chunk_indices": [
+        10
+      ],
+      "category": "SQLite",
+      "notes": "PostgreSQL 或 MySQL。"
+    },
+    {
+      "id": "case_042",
+      "question": "数据库的 SELECT、INSERT、UPDATE、DELETE 分别对应什么操作？",
+      "expected_chunk_indices": [
+        9,
+        10
+      ],
+      "category": "SQLite",
+      "notes": "查询、新增、修改、删除。"
+    },
+    {
+      "id": "case_043",
+      "question": "Embedding 处理一段文字后会得到什么类型的表示？",
+      "expected_chunk_indices": [
+        10,
+        11
+      ],
+      "category": "Embedding",
+      "notes": "一组数字向量。"
+    },
+    {
+      "id": "case_044",
+      "question": "向量数据库返回 distance 而不是 similarity 时，通常怎样判断哪条结果更接近问题？",
+      "expected_chunk_indices": [
+        11,
+        12
+      ],
+      "category": "Embedding",
+      "notes": "距离越小通常越相似。"
+    },
+    {
+      "id": "case_045",
+      "question": "发送给 LLM 的 messages 由哪几类消息组成？",
+      "expected_chunk_indices": [
+        13
+      ],
+      "category": "Agent",
+      "notes": "system prompt、历史消息、当前用户问题。"
+    },
+    {
+      "id": "case_046",
+      "question": "用户请求进入后端后，系统根据哪些标识分别读取长期记忆和当前会话历史？",
+      "expected_chunk_indices": [
+        12,
+        13
+      ],
+      "category": "Agent",
+      "notes": "user_id；user_id 和 conversation_id。"
+    },
+    {
+      "id": "case_047",
+      "question": "生成最终回答之后，后端在返回客户端前还需要处理哪些持久化任务？",
+      "expected_chunk_indices": [
+        13,
+        14
+      ],
+      "category": "Agent",
+      "notes": "判断并更新 Memory，保存 History。"
+    },
+    {
+      "id": "case_048",
+      "question": "用户请求失败时，怎样初步确认 Web 服务是否正常启动？",
+      "expected_chunk_indices": [
+        14,
+        15
+      ],
+      "category": "错误排查",
+      "notes": "检查 /docs 是否可访问。"
+    },
+    {
+      "id": "case_049",
+      "question": "模型接口只返回 HTTP 400 时，怎样获取更具体的失败原因？",
+      "expected_chunk_indices": [
+        15
+      ],
+      "category": "错误排查",
+      "notes": "查看 response.text。"
+    },
+    {
+      "id": "case_050",
+      "question": "排错时为什么不建议同时修改多个模块，调试结束后又应该怎样处理日志？",
+      "expected_chunk_indices": [
+        14,
+        15,
+        16
+      ],
+      "category": "错误排查",
+      "notes": "逐层确认输入输出、最小修改、删除或降低调试日志。"
+    }
+  ]
+}

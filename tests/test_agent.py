@@ -27,6 +27,7 @@ def tool_reply(call_id, expression):
 class AgentTests(unittest.TestCase):
     def test_generate_reply_keeps_old_call_flow(self):
         memory = {"profile": {}, "preferences": [], "goals": [], "constraints": []}
+
         with (
             patch.object(agent_service, "retrieve_with_details", return_value=[]),
             patch.object(agent_service, "build_system_prompt", return_value="system"),
@@ -37,13 +38,16 @@ class AgentTests(unittest.TestCase):
             ),
             patch.object(agent_service, "update_memory") as update_memory,
         ):
+            update_memory.return_value = True
+
             result = agent_service.generate_reply(
                 "你好",
                 memory,
                 [],
                 "user-a",
             )
-        self.assertEqual(result, "回答")
+
+        self.assertEqual(result, ("回答", True))
         update_memory.assert_called_once_with("你好", memory, "user-a")
 
     def test_tool_error_is_sent_back_to_model(self):
@@ -64,8 +68,7 @@ class AgentTests(unittest.TestCase):
         llm = Mock(side_effect=calls)
         with patch.object(agent_service, "call_llm", llm):
             result = agent_service.run_agent([
-                {"role": "user", "content": "测试"}
-            ])
+                {"role": "user", "content": "测试"}],"yser")
 
         self.assertEqual(result["content"], "已处理工具错误")
         second_messages = llm.call_args_list[1].args[0]
@@ -82,7 +85,7 @@ class AgentTests(unittest.TestCase):
             patch.object(agent_service, "call_llm", llm),
             self.assertRaises(agent_service.LLMServiceError),
         ):
-            agent_service.run_agent([{"role": "user", "content": "计算"}])
+            agent_service.run_agent([{"role": "user", "content": "计算"}],"user_id")
         self.assertEqual(llm.call_count, 1)
 
     def test_repeated_tool_call_is_stopped(self):
@@ -97,7 +100,7 @@ class AgentTests(unittest.TestCase):
                 "重复调用",
             ),
         ):
-            agent_service.run_agent([{"role": "user", "content": "计算"}])
+            agent_service.run_agent([{"role": "user", "content": "计算"}],"user_id")
         self.assertEqual(llm.call_count, 2)
 
     def test_agent_stops_after_max_tool_steps(self):
@@ -114,7 +117,7 @@ class AgentTests(unittest.TestCase):
                 "最大执行步数",
             ),
         ):
-            agent_service.run_agent([{"role": "user", "content": "连续计算"}])
+            agent_service.run_agent([{"role": "user", "content": "连续计算"}],"user_id")
         self.assertEqual(llm.call_count, 4)
 
 

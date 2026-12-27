@@ -28,7 +28,7 @@ def initialize_rag() -> None:
         from sentence_transformers import SentenceTransformer
 
         logger.info("加载 Embedding 模型: model=%s", EMBEDDING_MODEL)
-        _embedder = SentenceTransformer(EMBEDDING_MODEL)
+        _embedder = SentenceTransformer(EMBEDDING_MODEL,  local_files_only=True)
         client = chromadb.PersistentClient(path=CHROMA_PATH)
         _collection = client.get_or_create_collection(
             name=COLLECTION_NAME,
@@ -194,7 +194,7 @@ def retrieve_with_details(
         documents, metadatas, distances
     ):
         if not isinstance(document, str) or not isinstance(metadata, dict):
-            continue
+            continue    
         try:
             numeric_distance = float(distance)
         except (TypeError, ValueError):
