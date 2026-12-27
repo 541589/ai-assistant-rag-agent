@@ -242,7 +242,7 @@ class PersistenceTests(unittest.TestCase):
             {
                 "action": "add",
                 "category": "preferences",
-                "value": "API Key 是 sk-abcdefghijklmnop",
+                "value": "API Key 是 sk-TESTONLY0000000000000000",
             },
             {
                 "action": "set",
